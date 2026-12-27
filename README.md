@@ -2,7 +2,7 @@
 
 সম্পূর্ণ ফ্রি, বিজ্ঞাপন ছাড়া, লগইন ছাড়া legal streaming website — বাংলাদেশের দর্শকের জন্য Bangla UI।
 
-**Live:** https://dekho-6ov.pages.dev
+**Live:** https://dekho.moinulstudio.xyz
 
 ## কী আছে
 
