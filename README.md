@@ -8,8 +8,9 @@
 
 - **Public Domain ক্লাসিক** — Internet Archive থেকে (His Girl Friday, Night of the Living Dead, Nosferatu, The General …)
 - **Creative Commons ওপেন মুভি** — Blender Foundation/Studio-র অ্যানিমেশন (Big Buck Bunny, Sintel, Spring …), অফিসিয়াল YouTube embed
-- **লাইভ টিভি** — অফিসিয়াল সংবাদ চ্যানেলের YouTube live embed
-- Hero spotlight carousel, curated Top 10, category rows, search + filter
+- **লাইভ টিভি** — অফিসিয়াল সংবাদ চ্যানেলের YouTube live embed, আসল channel iconসহ
+- **খেলাধুলা** — BCB, ICC, FIFA, AFC, Olympics, World Athletics-এর অফিসিয়াল YouTube live/highlights embed; T Sports paid channel বলে শুধু অফিসিয়াল link card (Dekho-তে চলে না)
+- Hero spotlight, PINNED, সদ্য যোগ করা, curated Top 10, ভাষা+জঁর filterসহ ঘন poster grid, category rows, search
 - Watchlist ও Continue Watching (localStorage — অ্যাকাউন্ট লাগে না)
 - PWA (installable), responsive, SEO/OG/sitemap
 
@@ -25,6 +26,6 @@ GitHub issue খুলুন — যাচাই করে সরিয়ে �
 
 Vanilla HTML/CSS/JS, Cloudflare Pages. Poster ছবিগুলো মূল source
 (Internet Archive / official YouTube thumbnail) থেকে নিয়ে `posters/`-এ রাখা —
-repo-তে binary ফাইল push করা হয়নি, live site-এ সব poster আছে।
+repo-তে binary ফাইল push করা হয়নি, live site-এ সব poster ও channel icon (`channels/`) আছে।
 
 বানিয়েছেন **Moinul Islam** (বাংলাদেশ)।

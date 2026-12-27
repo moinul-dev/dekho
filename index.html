@@ -38,6 +38,7 @@
     <button data-nav="home" class="active">হোম</button>
     <button data-nav="movies">মুভি</button>
     <button data-nav="live"><span class="live-dot"></span>লাইভ টিভি</button>
+    <button data-nav="sports">🏏 খেলাধুলা</button>
     <button data-nav="mylist">আমার লিস্ট</button>
     <button data-nav="about">সম্পর্কে</button>
   </nav>
@@ -56,10 +57,31 @@
     </div>
     <div id="continue-wrap"></div>
     <section class="row-section">
+      <div class="row-head"><h2>📌 PINNED — সম্পাদকের বাছাই</h2><p>সবার আগে এইগুলো দেখুন — সব সম্পূর্ণ ফ্রি ও legal</p></div>
+      <div class="rail" id="pinned-rail"></div>
+    </section>
+    <section class="row-section">
+      <div class="row-head"><h2>🆕 সদ্য যোগ করা</h2><p>সবশেষে তালিকায় ওঠা title গুলো</p></div>
+      <div class="rail" id="recent-rail"></div>
+    </section>
+    <section class="row-section">
       <div class="row-head"><h2>বাংলাদেশের দর্শকের জন্য Top 10</h2><p>আমাদের নিজস্ব curated ranking — কোনো ভুয়া ভিউ-সংখ্যা নয়</p></div>
       <div class="rail top10-rail" id="top10"></div>
     </section>
+    <section class="row-section" id="browse-section">
+      <div class="row-head"><h2>🎬 সব মুভি এক নজরে</h2><p id="browse-count"></p></div>
+      <div class="filter-bar">
+        <div class="chips inline" id="lang-chips" aria-label="ভাষা"></div>
+        <div class="chips inline" id="genre-chips" aria-label="জঁর"></div>
+      </div>
+      <div class="grid dense" id="browse-grid"></div>
+      <p class="empty hidden" id="browse-empty">এই ভাষা/জঁরে কিছু পাওয়া যায়নি।</p>
+    </section>
     <div id="home-rows"></div>
+    <section class="row-section" id="sports-section">
+      <div class="row-head"><h2>🏏 খেলাধুলা — অফিসিয়াল ফ্রি</h2><p>BCB, ICC, FIFAসহ অফিসিয়াল চ্যানেলের লাইভ ও হাইলাইটস; লাইভ না থাকলে প্লেয়ার নিজেই জানাবে</p></div>
+      <div class="rail" id="sports-rail"></div>
+    </section>
     <section class="row-section live-teaser">
       <div class="row-head"><h2><span class="live-dot"></span> লাইভ টিভি</h2><p>অফিসিয়াল চ্যানেলের সরাসরি সম্প্রচার</p></div>
       <div class="rail" id="live-teaser-rail"></div>
@@ -76,11 +98,12 @@
 
   <!-- LIVE -->
   <section id="view-live" class="view hidden">
-    <div class="page-head"><h1><span class="live-dot"></span> লাইভ টিভি</h1><p>অফিসিয়াল YouTube চ্যানেলের লাইভ সম্প্রচার — সরাসরি তাদের প্লেয়ারেই চলবে।</p></div>
+    <div class="page-head"><h1><span class="live-dot"></span> লাইভ টিভি</h1><p>সংবাদ ও খেলাধুলা — অফিসিয়াল YouTube চ্যানেলের লাইভ সম্প্রচার, সরাসরি তাদের প্লেয়ারেই চলবে।</p></div>
     <div class="live-layout">
       <div class="live-player" id="live-player"><div class="live-placeholder">চ্যানেল বেছে নিন ▶</div></div>
       <div class="live-list" id="live-list"></div>
     </div>
+    <div id="tsports-wrap"></div>
     <p class="fineprint" id="live-fallback"></p>
     <p class="fineprint">কোনো চ্যানেল এই মুহূর্তে লাইভ না থাকলে প্লেয়ারে YouTube নিজেই তা জানিয়ে দেবে। Dekho কোনো চ্যানেলের সম্প্রচার নিজে হোস্ট বা পুনঃপ্রচার করে না।</p>
   </section>
@@ -101,7 +124,7 @@
         <ul>
           <li><strong>Public Domain</strong> ক্লাসিক সিনেমা — Internet Archive থেকে, যাদের কপিরাইট মেয়াদ শেষ বা যারা পাবলিক ডোমেইনে আছে।</li>
           <li><strong>Creative Commons (CC)</strong> ওপেন মুভি — যেমন Blender Foundation/Studio-র অ্যানিমেশন, নির্মাতাদের নিজের দেওয়া লাইসেন্সে।</li>
-          <li><strong>অফিসিয়াল YouTube লাইভ</strong> — সংবাদ চ্যানেলগুলোর নিজস্ব অফিসিয়াল চ্যানেলের সরাসরি সম্প্রচার, তাদের প্লেয়ারেই embed করা।</li>
+          <li><strong>অফিসিয়াল YouTube লাইভ</strong> — সংবাদ ও খেলাধুলার (BCB, ICC, FIFA ইত্যাদি) অফিসিয়াল চ্যানেলের সরাসরি সম্প্রচার, তাদের প্লেয়ারেই embed করা। T Sports-এর মতো paid channel Dekho-তে চলে না — শুধু তাদের অফিসিয়াল জায়গার link দেওয়া আছে।</li>
         </ul>
         <p>প্রতিটা কার্ডে source ও license লেখা আছে। Dekho কোনো ভিডিও নিজের সার্ভারে রাখে না — প্লেয়ার সরাসরি মূল source থেকে চলে।</p>
       </article>
@@ -124,7 +147,7 @@
   <div class="foot-brand"><span class="logo small" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="12" fill="url(#lg2)"/><path d="M19 14.5v19l16-9.5z" fill="#14080d"/></svg></span>
   <div><strong>Dekho</strong><br><small>Free Movies &amp; Live TV — No Ads · বানিয়েছেন Moinul Islam</small></div></div>
   <nav class="foot-nav">
-    <button data-nav="movies">মুভি</button><button data-nav="live">লাইভ টিভি</button>
+    <button data-nav="movies">মুভি</button><button data-nav="live">লাইভ টিভি</button><button data-nav="sports">খেলাধুলা</button>
     <button data-nav="mylist">আমার লিস্ট</button><button data-nav="about">সম্পর্কে / Legal</button>
   </nav>
   <p class="fineprint">সব মুভি Public Domain / Creative Commons লাইসেন্সে এবং লাইভ টিভি অফিসিয়াল চ্যানেল থেকে embed করা। Dekho কোনো কপিরাইটযুক্ত কনটেন্ট হোস্ট করে না।</p>

@@ -62,13 +62,30 @@ window.DEKHO_MOVIES = [
  {id:"horror-express",title:"Horror Express",year:1972,genre:"হরর · সাই-ফাই",cats:["horror","scifi","classic"],source:"Public Domain",license:"Public Domain — Internet Archive",type:"archive",vid:"Horror_Express",poster:"posters/horror-express.webp",desc:"সাইবেরিয়ার ট্রেনে ক্রিস্টোফার লি ও পিটার কুশিং বনাম প্রাচীন এক প্রাণী।"}
 ];
 window.DEKHO_LIVE = [
- {id:"jamuna",name:"Jamuna TV",bn:"যমুনা টিভি",cat:"বাংলা সংবাদ",channel:"UCN6sm8iHiPd0cnoUardDAnw",note:"অফিসিয়াল YouTube লাইভ"},
- {id:"somoy",name:"Somoy TV",bn:"সময় টিভি",cat:"বাংলা সংবাদ",channel:"UCxHoBXkY88Tb8z1Ssj6CWsQ",note:"অফিসিয়াল YouTube লাইভ"},
- {id:"channel24",name:"Channel 24",bn:"চ্যানেল 24",cat:"বাংলা সংবাদ",channel:"UCHLqIOMPk20w-6cFgkA90jw",note:"অফিসিয়াল YouTube লাইভ"},
- {id:"atn",name:"ATN News",bn:"এটিএন নিউজ",cat:"বাংলা সংবাদ",channel:"UC9Rgo0CrNyd7OWliLekqqGA",note:"অফিসিয়াল YouTube লাইভ"},
- {id:"independent",name:"Independent TV",bn:"ইন্ডিপেন্ডেন্ট টিভি",cat:"বাংলা সংবাদ",channel:"UCATUkaOHwO9EP_W87zCiPbA",note:"অফিসিয়াল YouTube লাইভ"},
- {id:"ekattor",name:"Ekattor TV",bn:"একাত্তর টিভি",cat:"বাংলা সংবাদ",channel:"UCtqvtAVmad5zywaziN6CbfA",note:"অফিসিয়াল YouTube লাইভ"},
- {id:"dbc",name:"DBC News",bn:"ডিবিসি নিউজ",cat:"বাংলা সংবাদ",channel:"UCUvXoiDEKI8VZJrr58g4VAw",note:"অফিসিয়াল YouTube লাইভ"},
- {id:"aljazeera",name:"Al Jazeera English",bn:"আল জাজিরা ইংরেজি",cat:"আন্তর্জাতিক সংবাদ",channel:"UCNye-wNBqNL5ZzHSJj3l8Bg",note:"অফিসিয়াল YouTube লাইভ"},
- {id:"dw",name:"DW News",bn:"ডিডব্লিউ নিউজ",cat:"আন্তর্জাতিক সংবাদ",channel:"UCknLrEdhRCp1aegoMqRaCZg",note:"অফিসিয়াল YouTube লাইভ"}
+ {id:"jamuna",icon:"channels/jamuna.webp",name:"Jamuna TV",bn:"যমুনা টিভি",cat:"বাংলা সংবাদ",channel:"UCN6sm8iHiPd0cnoUardDAnw",note:"অফিসিয়াল YouTube লাইভ"},
+ {id:"somoy",icon:"channels/somoy.webp",name:"Somoy TV",bn:"সময় টিভি",cat:"বাংলা সংবাদ",channel:"UCxHoBXkY88Tb8z1Ssj6CWsQ",note:"অফিসিয়াল YouTube লাইভ"},
+ {id:"channel24",icon:"channels/channel24.webp",name:"Channel 24",bn:"চ্যানেল 24",cat:"বাংলা সংবাদ",channel:"UCHLqIOMPk20w-6cFgkA90jw",note:"অফিসিয়াল YouTube লাইভ"},
+ {id:"atn",icon:"channels/atn.webp",name:"ATN News",bn:"এটিএন নিউজ",cat:"বাংলা সংবাদ",channel:"UC9Rgo0CrNyd7OWliLekqqGA",note:"অফিসিয়াল YouTube লাইভ"},
+ {id:"independent",icon:"channels/independent.webp",name:"Independent TV",bn:"ইন্ডিপেন্ডেন্ট টিভি",cat:"বাংলা সংবাদ",channel:"UCATUkaOHwO9EP_W87zCiPbA",note:"অফিসিয়াল YouTube লাইভ"},
+ {id:"ekattor",icon:"channels/ekattor.webp",name:"Ekattor TV",bn:"একাত্তর টিভি",cat:"বাংলা সংবাদ",channel:"UCtqvtAVmad5zywaziN6CbfA",note:"অফিসিয়াল YouTube লাইভ"},
+ {id:"dbc",icon:"channels/dbc.webp",name:"DBC News",bn:"ডিবিসি নিউজ",cat:"বাংলা সংবাদ",channel:"UCUvXoiDEKI8VZJrr58g4VAw",note:"অফিসিয়াল YouTube লাইভ"},
+ {id:"aljazeera",icon:"channels/aljazeera.webp",name:"Al Jazeera English",bn:"আল জাজিরা ইংরেজি",cat:"আন্তর্জাতিক সংবাদ",channel:"UCNye-wNBqNL5ZzHSJj3l8Bg",note:"অফিসিয়াল YouTube লাইভ"},
+ {id:"dw",icon:"channels/dw.webp",name:"DW News",bn:"ডিডব্লিউ নিউজ",cat:"আন্তর্জাতিক সংবাদ",channel:"UCknLrEdhRCp1aegoMqRaCZg",note:"অফিসিয়াল YouTube লাইভ"}
 ];
+
+/* Official sports — channel IDs + avatars verified 2026-12-27 from each official
+   YouTube handle page (externalId + og:title/avatar), live_stream embed HTTP 200.
+   No BDIX/IPTV playlist, no pirated stream. If a channel is not live right now,
+   YouTube's own player says so; fallback link goes to the official channel. */
+window.DEKHO_SPORTS = [
+ {id:"bcb",icon:"channels/bcb.webp",name:"Bangladesh Cricket : The Tigers",bn:"বাংলাদেশ ক্রিকেট (BCB)",cat:"ক্রিকেট · অফিসিয়াল",channel:"UC0gsMYK1dqQ5KqOQfavVNkg",note:"BCB-র অফিসিয়াল চ্যানেল — ঘরোয়া ক্রিকেট লাইভ ও হাইলাইটস"},
+ {id:"icc",icon:"channels/icc.webp",name:"ICC",bn:"আইসিসি",cat:"ক্রিকেট · অফিসিয়াল",channel:"UCt2JXOLNxqry7B_4rRZME3Q",note:"ICC-র অফিসিয়াল চ্যানেল — হাইলাইটস ও নির্বাচিত লাইভ"},
+ {id:"fifa",icon:"channels/fifa.webp",name:"FIFA",bn:"ফিফা",cat:"ফুটবল · অফিসিয়াল",channel:"UCpcTrCXblq78GZrTUTLWeBw",note:"FIFA-র অফিসিয়াল চ্যানেল — হাইলাইটস ও নির্বাচিত লাইভ"},
+ {id:"afc",icon:"channels/afc.webp",name:"AFC Asian Cup",bn:"এএফসি এশিয়ান কাপ",cat:"ফুটবল · অফিসিয়াল",channel:"UCXTRFt1vLvZpahQtiKJjLaQ",note:"AFC-র অফিসিয়াল চ্যানেল — এশিয়ান ফুটবল"},
+ {id:"olympics",icon:"channels/olympics.webp",name:"Olympic Games",bn:"অলিম্পিক গেমস",cat:"অলিম্পিক · অফিসিয়াল",channel:"UCTl3QQTvqHFjurroKxexy2Q",note:"অফিসিয়াল অলিম্পিক চ্যানেল — হাইলাইটস ও রিপ্লে"},
+ {id:"world-athletics",icon:"channels/world-athletics.webp",name:"World Athletics",bn:"ওয়ার্ল্ড অ্যাথলেটিক্স",cat:"অ্যাথলেটিক্স · অফিসিয়াল",channel:"UCQk7fWv15ChjMJLCRVmtApw",note:"অফিসিয়াল চ্যানেল — ট্র্যাক অ্যান্ড ফিল্ড"}
+];
+/* T Sports is a paid rights-holder channel with no official free embed, so Dekho
+   only links out to its official places — nothing plays inside Dekho. */
+window.DEKHO_TSPORTS = {id:"tsports",icon:"channels/tsports.webp",name:"T Sports",bn:"টি স্পোর্টস",
+ youtube:"https://www.youtube.com/@TSportsbd",site:"https://www.tsports.com/"};

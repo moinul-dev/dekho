@@ -3,6 +3,9 @@
 "use strict";
 const MOVIES = window.DEKHO_MOVIES || [];
 const LIVE = window.DEKHO_LIVE || [];
+const SPORTS = window.DEKHO_SPORTS || [];
+const TSPORTS = window.DEKHO_TSPORTS || null;
+const ALL_LIVE = [...LIVE, ...SPORTS];
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const bn = n => n==null ? "—" : String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
@@ -30,6 +33,7 @@ const store = {
 let watchlist = store.get("watchlist", []);
 let continueList = store.get("continue", []); // [{id, at}]
 let activeCat = "all", query = "", currentDetail = null;
+let homeLang = "all", homeGenre = "all";
 
 const byId = id => MOVIES.find(m => m.id === id);
 const badgeClass = m => m.source === "Official YouTube" ? "badge yt" : (m.source.startsWith("CC") ? "badge cc" : "badge");
@@ -40,11 +44,13 @@ function toast(msg){
  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.add("hidden"), 2600);
 }
 
+const langOf = m => m.cats.includes("bangla") ? "বাংলা" : "আন্তর্জাতিক";
 function cardHTML(m){
  const saved = watchlist.includes(m.id);
  return `<article class="card" data-open="${m.id}" tabindex="0" role="button" aria-label="${esc(m.title)}">
    <div class="card-poster"><img src="${m.poster}" alt="${esc(m.title)} poster" loading="lazy"
-     onerror="this.style.display='none'"><div class="play-hover"><span>▶</span></div></div>
+     onerror="this.style.display='none'"><div class="play-hover"><span>▶</span></div>
+     <span class="poster-badge lang">${langOf(m)}</span><span class="poster-badge year">${bn(m.year)}</span></div>
    <div class="card-body"><h3>${esc(m.title)}</h3>
      <p class="card-meta">${bn(m.year)} · ${esc(m.genre)}</p>
      <div class="card-foot"><span class="${badgeClass(m)}">${esc(m.source)}</span>
@@ -88,6 +94,9 @@ function startHero(){
 
 /* ---------- home rows ---------- */
 function renderHome(){
+ renderRail($("#pinned-rail"), MOVIES.filter(m=>m.hero));
+ renderRail($("#recent-rail"), [...MOVIES].slice(-12).reverse());
+ renderBrowse();
  renderRail($("#top10"), []); // replaced below with ranked markup
  const top = MOVIES.filter(m=>m.rank).sort((a,b)=>a.rank-b.rank).slice(0,10);
  $("#top10").innerHTML = top.map(m=>`<div class="top10-item"><span class="top10-num">${m.rank}</span>${cardHTML(m)}</div>`).join("");
@@ -98,6 +107,7 @@ function renderHome(){
      <div class="rail">${items.map(cardHTML).join("")}</div></section>`;
  }).join("");
  renderContinue();
+ renderSports();
  renderLiveTeaser();
 }
 function renderContinue(){
@@ -107,11 +117,53 @@ function renderContinue(){
   <p>এই ডিভাইসে সম্প্রতি খোলা</p></div><div class="rail">${items.map(cardHTML).join("")}</div></section>` : "";
 }
 function renderLiveTeaser(){
- $("#live-teaser-rail").innerHTML = LIVE.map(c=>`
-  <button class="live-card" data-live="${c.id}">
-    <span class="badge yt"><span class="live-dot"></span>LIVE</span>
+ $("#live-teaser-rail").innerHTML = LIVE.map(chanCardHTML).join("");
+}
+
+/* ---------- home browse (language + genre, dense grid) ---------- */
+const LANGS = [["all","সব ভাষা"],["bangla","বাংলা"],["intl","আন্তর্জাতিক"]];
+function renderBrowse(){
+ $("#lang-chips").innerHTML = LANGS.map(([k,label])=>{
+   const n = k==="all" ? MOVIES.length : MOVIES.filter(m=>k==="bangla"?m.cats.includes("bangla"):!m.cats.includes("bangla")).length;
+   return `<button class="chip ${k===homeLang?"on":""}" data-lang="${k}">${label} · ${bn(n)}</button>`;
+ }).join("");
+ $("#genre-chips").innerHTML = CATS.map(([k,label])=>{
+   const n = k==="all" ? MOVIES.length : MOVIES.filter(m=>m.cats.includes(k)).length;
+   return `<button class="chip ${k===homeGenre?"on":""}" data-genre="${k}">${label} · ${bn(n)}</button>`;
+ }).join("");
+ const items = MOVIES.filter(m =>
+   (homeLang==="all" || (homeLang==="bangla" ? m.cats.includes("bangla") : !m.cats.includes("bangla"))) &&
+   (homeGenre==="all" || m.cats.includes(homeGenre)));
+ $("#browse-grid").innerHTML = items.map(cardHTML).join("");
+ $("#browse-empty").classList.toggle("hidden", items.length>0);
+ $("#browse-count").textContent = `${bn(items.length)}টি legal ফ্রি মুভি — ভাষা ও জঁর দিয়ে ছাঁকুন`;
+}
+/* ---------- channel icon (official avatar, letter-tile fallback) ---------- */
+function iconHTML(c, cls){
+ return `<span class="chan-icon ${cls||""}"><span class="chan-letter">${esc(c.name[0])}</span>${c.icon?`<img src="${c.icon}" alt="${esc(c.name)} icon" loading="lazy" onerror="this.remove()">`:""}</span>`;
+}
+function chanCardHTML(c){
+ return `<button class="live-card" data-live="${c.id}">
+    ${iconHTML(c,"big")}
+    <span class="badge yt"><span class="live-dot"></span>অফিসিয়াল লাইভ</span>
     <h3>${esc(c.bn)}</h3><p>${esc(c.name)} · ${esc(c.cat)}</p><p>${esc(c.note)}</p>
-  </button>`).join("");
+  </button>`;
+}
+function tsportsCardHTML(){
+ if(!TSPORTS) return "";
+ return `<article class="live-card tsports-card">
+    ${iconHTML(TSPORTS,"big")}
+    <span class="badge cc">অফিসিয়াল link</span>
+    <h3>${esc(TSPORTS.bn)} (T Sports)</h3>
+    <p>T Sports paid channel — Dekho-র ভেতরে খেলা চলবে না। চাপ দিলে ওদের অফিসিয়াল জায়গায় যাবেন।</p>
+    <p class="tsports-links"><a href="${TSPORTS.youtube}" target="_blank" rel="noopener">অফিসিয়াল YouTube ↗</a>
+    <a href="${TSPORTS.site}" target="_blank" rel="noopener">tsports.com ↗</a></p>
+  </article>`;
+}
+function renderSports(){
+ $("#sports-rail").innerHTML = SPORTS.map(chanCardHTML).join("") + tsportsCardHTML();
+ const tw = $("#tsports-wrap");
+ if(tw) tw.innerHTML = `<section class="row-section tsports-row"><div class="row-head"><h2>টি স্পোর্টস</h2><p>অফিসিয়াল জায়গায় দেখুন</p></div><div class="rail">${tsportsCardHTML()}</div></section>`;
 }
 
 /* ---------- movies grid / search / filter ---------- */
@@ -144,22 +196,23 @@ function renderMyList(){
 /* ---------- live ---------- */
 let activeLive = null;
 function renderLiveList(){
- $("#live-list").innerHTML = LIVE.map(c=>`
+ const group = (title, list) => `<p class="live-group">${title}</p>` + list.map(c=>`
   <button class="live-chan ${c.id===activeLive?"on":""}" data-live="${c.id}">
-    <span class="avatar">${esc(c.name[0])}</span>
-    <span><b>${esc(c.bn)}</b><small>${esc(c.name)} · ${esc(c.cat)} · ${esc(c.note)}</small></span>
+    ${iconHTML(c)}
+    <span><b>${esc(c.bn)}</b><small>${esc(c.name)} · ${esc(c.cat)}</small></span>
     <span class="live-dot" style="margin-left:auto"></span>
   </button>`).join("");
+ $("#live-list").innerHTML = group("🏏 খেলাধুলা — অফিসিয়াল", SPORTS) + group("📰 সংবাদ — অফিসিয়াল", LIVE);
 }
 function playLive(id){
- const c = LIVE.find(x=>x.id===id); if(!c) return;
+ const c = ALL_LIVE.find(x=>x.id===id); if(!c) return;
  activeLive = id; renderLiveList();
  $("#live-player").innerHTML =
   `<iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=${c.channel}&autoplay=1"
     title="${esc(c.name)} live" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
     referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
  const fb=$("#live-fallback");
- if(fb) fb.innerHTML = `প্লেয়ার না চললে সরাসরি YouTube-এ দেখুন: <a href="https://www.youtube.com/channel/${c.channel}/live" target="_blank" rel="noopener">${esc(c.name)} Live ↗</a>`;
+ if(fb) fb.innerHTML = `এই মুহূর্তে লাইভ না থাকলে প্লেয়ারে YouTube নিজেই জানাবে। সরাসরি অফিসিয়াল চ্যানেলে দেখুন: <a href="https://www.youtube.com/channel/${c.channel}/live" target="_blank" rel="noopener">${esc(c.name)} Live ↗</a>`;
 }
 
 /* ---------- detail + player ---------- */
@@ -222,6 +275,7 @@ function toggleList(id){
 
 /* ---------- navigation ---------- */
 function show(view){
+ if(view==="sports"){ show("live"); setTimeout(()=>{ const el=$("#tsports-wrap"); if(el) el.scrollIntoView({behavior:"smooth"}); },60); return; }
  ["home","movies","live","mylist","about"].forEach(v =>
    $("#view-"+v).classList.toggle("hidden", v!==view));
  $$(".mainnav button").forEach(b=>b.classList.toggle("active", b.dataset.nav===view));
@@ -246,6 +300,10 @@ document.addEventListener("click", e=>{
  if(e.target.closest("[data-close]")){ closeDetail(); return; }
  const open = e.target.closest("[data-open]");
  if(open){ openDetail(open.dataset.open); return; }
+ const lang = e.target.closest("[data-lang]");
+ if(lang){ homeLang = lang.dataset.lang; renderBrowse(); return; }
+ const genre = e.target.closest("[data-genre]");
+ if(genre){ homeGenre = genre.dataset.genre; renderBrowse(); return; }
  const chip = e.target.closest("[data-cat]");
  if(chip){ activeCat = chip.dataset.cat; renderGrid(); return; }
 });
@@ -271,10 +329,11 @@ renderHome();
 renderGrid();
 renderMyList();
 renderLiveList();
+renderSports();
 if("serviceWorker" in navigator){
  window.addEventListener("load", ()=> navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
 /* tiny test hook for QA */
-window.__dekho = {MOVIES, LIVE, show, playMovie, openDetail, toggleList, playLive,
+window.__dekho = {MOVIES, LIVE, SPORTS, TSPORTS, show, playMovie, openDetail, toggleList, playLive,
   get watchlist(){return watchlist}, get continueList(){return continueList}};
 })();
