@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dekho-6ov.pages.dev/sitemap.xml

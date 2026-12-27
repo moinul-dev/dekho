@@ -1,0 +1,15 @@
+{
+  "name": "Dekho — Free Movies & Live TV, No Ads",
+  "short_name": "Dekho",
+  "description": "সম্পূর্ণ ফ্রি, বিজ্ঞাপন ছাড়া legal মুভি ও লাইভ টিভি।",
+  "lang": "bn",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#07090f",
+  "theme_color": "#07090f",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

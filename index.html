@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dekho — Free Movies &amp; Live TV, No Ads | ফ্রি মুভি ও লাইভ টিভি</title>
+<meta name="description" content="Dekho-তে দেখুন সম্পূর্ণ ফ্রি, বিজ্ঞাপন ছাড়া legal মুভি ও লাইভ টিভি — বাংলা সিনেমা-নাটক, Public Domain ক্লাসিক, Creative Commons অ্যানিমেশন আর অফিসিয়াল লাইভ সংবাদ। কোনো লগইন নেই, কোনো পেমেন্ট নেই।">
+<meta name="theme-color" content="#07090f">
+<link rel="canonical" href="https://dekho-6ov.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dekho">
+<meta property="og:title" content="Dekho — Free Movies & Live TV, No Ads">
+<meta property="og:description" content="সম্পূর্ণ ফ্রি, বিজ্ঞাপন ছাড়া legal মুভি ও লাইভ টিভি। লগইন নেই, পেমেন্ট নেই।">
+<meta property="og:url" content="https://dekho-6ov.pages.dev/">
+<meta property="og:image" content="https://dekho-6ov.pages.dev/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dekho — Free Movies & Live TV, No Ads">
+<meta name="twitter:description" content="সম্পূর্ণ ফ্রি, বিজ্ঞাপন ছাড়া legal মুভি ও লাইভ টিভি।">
+<meta name="twitter:image" content="https://dekho-6ov.pages.dev/og-image.jpg">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Archivo:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Dekho","url":"https://dekho-6ov.pages.dev/","description":"Free Movies & Live TV — No Ads. Legal public domain and Creative Commons films plus official live news.","inLanguage":"bn","isAccessibleForFree":true}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <a class="brand" href="#" data-nav="home" aria-label="Dekho হোম">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="12" fill="url(#lg)"/><path d="M19 14.5v19l16-9.5z" fill="#14080d"/></svg></span>
+    <span class="brand-text">Dekho<small>Free Movies &amp; Live TV — No Ads</small></span>
+  </a>
+  <nav class="mainnav" aria-label="প্রধান মেনু">
+    <button data-nav="home" class="active">হোম</button>
+    <button data-nav="movies">মুভি</button>
+    <button data-nav="live"><span class="live-dot"></span>লাইভ টিভি</button>
+    <button data-nav="mylist">আমার লিস্ট</button>
+    <button data-nav="about">সম্পর্কে</button>
+  </nav>
+  <div class="searchbox">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.3l4.7 4.7 1.7-1.7-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/></svg>
+    <input id="search" type="search" placeholder="মুভি খুঁজুন…" aria-label="মুভি খুঁজুন" autocomplete="off">
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="hero" id="hero" aria-roledescription="carousel" aria-label="স্পটলাইট"></div>
+    <div class="trust-strip">
+      <span>✓ সম্পূর্ণ ফ্রি</span><span>✓ কোনো বিজ্ঞাপন নেই</span><span>✓ লগইন লাগবে না</span><span>✓ সব legal কনটেন্ট</span>
+    </div>
+    <div id="continue-wrap"></div>
+    <section class="row-section">
+      <div class="row-head"><h2>বাংলাদেশের দর্শকের জন্য Top 10</h2><p>আমাদের নিজস্ব curated ranking — কোনো ভুয়া ভিউ-সংখ্যা নয়</p></div>
+      <div class="rail top10-rail" id="top10"></div>
+    </section>
+    <div id="home-rows"></div>
+    <section class="row-section live-teaser">
+      <div class="row-head"><h2><span class="live-dot"></span> লাইভ টিভি</h2><p>অফিসিয়াল চ্যানেলের সরাসরি সম্প্রচার</p></div>
+      <div class="rail" id="live-teaser-rail"></div>
+    </section>
+  </section>
+
+  <!-- MOVIES -->
+  <section id="view-movies" class="view hidden">
+    <div class="page-head"><h1>সব মুভি</h1><p id="movie-count"></p></div>
+    <div class="chips" id="cat-chips" role="tablist" aria-label="ক্যাটাগরি"></div>
+    <div class="grid" id="movie-grid"></div>
+    <p class="empty hidden" id="grid-empty">কিছু পাওয়া যায়নি। অন্য নাম বা ক্যাটাগরি চেষ্টা করুন।</p>
+  </section>
+
+  <!-- LIVE -->
+  <section id="view-live" class="view hidden">
+    <div class="page-head"><h1><span class="live-dot"></span> লাইভ টিভি</h1><p>অফিসিয়াল YouTube চ্যানেলের লাইভ সম্প্রচার — সরাসরি তাদের প্লেয়ারেই চলবে।</p></div>
+    <div class="live-layout">
+      <div class="live-player" id="live-player"><div class="live-placeholder">চ্যানেল বেছে নিন ▶</div></div>
+      <div class="live-list" id="live-list"></div>
+    </div>
+    <p class="fineprint" id="live-fallback"></p>
+    <p class="fineprint">কোনো চ্যানেল এই মুহূর্তে লাইভ না থাকলে প্লেয়ারে YouTube নিজেই তা জানিয়ে দেবে। Dekho কোনো চ্যানেলের সম্প্রচার নিজে হোস্ট বা পুনঃপ্রচার করে না।</p>
+  </section>
+
+  <!-- MY LIST -->
+  <section id="view-mylist" class="view hidden">
+    <div class="page-head"><h1>আমার লিস্ট</h1><p>আপনার সেভ করা মুভি — এই ডিভাইসেই থাকে, অ্যাকাউন্ট লাগে না।</p></div>
+    <div class="grid" id="mylist-grid"></div>
+    <p class="empty hidden" id="mylist-empty">এখনো কিছু সেভ করেননি। যেকোনো মুভির কার্ডে “＋ লিস্টে রাখুন” চাপুন।</p>
+  </section>
+
+  <!-- ABOUT / LEGAL -->
+  <section id="view-about" class="view hidden">
+    <div class="page-head"><h1>Dekho সম্পর্কে</h1><p>Free Movies &amp; Live TV — No Ads</p></div>
+    <div class="about-grid">
+      <article class="about-card"><h2>কনটেন্ট কোথা থেকে আসে?</h2>
+        <p>Dekho-তে শুধুই <strong>legal free</strong> কনটেন্ট থাকে:</p>
+        <ul>
+          <li><strong>Public Domain</strong> ক্লাসিক সিনেমা — Internet Archive থেকে, যাদের কপিরাইট মেয়াদ শেষ বা যারা পাবলিক ডোমেইনে আছে।</li>
+          <li><strong>Creative Commons (CC)</strong> ওপেন মুভি — যেমন Blender Foundation/Studio-র অ্যানিমেশন, নির্মাতাদের নিজের দেওয়া লাইসেন্সে।</li>
+          <li><strong>অফিসিয়াল YouTube লাইভ</strong> — সংবাদ চ্যানেলগুলোর নিজস্ব অফিসিয়াল চ্যানেলের সরাসরি সম্প্রচার, তাদের প্লেয়ারেই embed করা।</li>
+        </ul>
+        <p>প্রতিটা কার্ডে source ও license লেখা আছে। Dekho কোনো ভিডিও নিজের সার্ভারে রাখে না — প্লেয়ার সরাসরি মূল source থেকে চলে।</p>
+      </article>
+      <article class="about-card"><h2>সব ফ্রি কেন? বিজ্ঞাপন কোথায়?</h2>
+        <p>কারণ কনটেন্টগুলোই ফ্রি-লাইসেন্সের। তাই Dekho-তে কোনো পেমেন্ট, সাবস্ক্রিপশন, “আনলক” বা বিজ্ঞাপন নেই — আর থাকবেও না। লগইনও লাগে না; আপনার লিস্ট ও “যেখানে ছেড়েছিলেন” তথ্য শুধু আপনার ডিভাইসের ব্রাউজারেই থাকে।</p>
+      </article>
+      <article class="about-card"><h2>কপিরাইট ও Takedown</h2>
+        <p>আমরা প্রতিটা title-এর license যাচাই করে তবেই তালিকায় রাখি। তবু আপনি যদি কোনো কনটেন্টের অধিকারী হন এবং মনে করেন কোনো title ভুলভাবে তালিকাভুক্ত হয়েছে, তাহলে আমাদের GitHub repository-তে issue খুলে জানান — যাচাই করে দ্রুত সরিয়ে দেওয়া হবে:</p>
+        <p><a href="https://github.com/moinul-dev/dekho/issues" target="_blank" rel="noopener">github.com/moinul-dev/dekho/issues</a></p>
+        <p>লাইভ চ্যানেল ও YouTube ভিডিওর সব অধিকার সংশ্লিষ্ট চ্যানেল/নির্মাতার।</p>
+      </article>
+      <article class="about-card"><h2>কে বানিয়েছে?</h2>
+        <p>Dekho বানিয়েছেন <strong>Moinul Islam</strong> (বাংলাদেশ) — সবার জন্য ফ্রি, বিজ্ঞাপনমুক্ত, legal বিনোদনের ছোট্ট একটা জায়গা হিসেবে।</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-brand"><span class="logo small" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="12" fill="url(#lg2)"/><path d="M19 14.5v19l16-9.5z" fill="#14080d"/></svg></span>
+  <div><strong>Dekho</strong><br><small>Free Movies &amp; Live TV — No Ads · বানিয়েছেন Moinul Islam</small></div></div>
+  <nav class="foot-nav">
+    <button data-nav="movies">মুভি</button><button data-nav="live">লাইভ টিভি</button>
+    <button data-nav="mylist">আমার লিস্ট</button><button data-nav="about">সম্পর্কে / Legal</button>
+  </nav>
+  <p class="fineprint">সব মুভি Public Domain / Creative Commons লাইসেন্সে এবং লাইভ টিভি অফিসিয়াল চ্যানেল থেকে embed করা। Dekho কোনো কপিরাইটযুক্ত কনটেন্ট হোস্ট করে না।</p>
+</footer>
+
+<!-- Detail modal -->
+<div class="modal hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-x" data-close aria-label="বন্ধ করুন">✕</button>
+    <div class="detail-media" id="detail-media"></div>
+    <div class="detail-body">
+      <h2 id="detail-title"></h2>
+      <p class="detail-meta" id="detail-meta"></p>
+      <p id="detail-desc"></p>
+      <p class="detail-license" id="detail-license"></p>
+      <div class="detail-actions">
+        <button class="btn btn-play" id="detail-play">▶ এখনই দেখুন</button>
+        <button class="btn btn-ghost" id="detail-list"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Player overlay -->
+<div class="player-overlay hidden" id="player-overlay" role="dialog" aria-modal="true" aria-label="ভিডিও প্লেয়ার">
+  <div class="player-bar"><strong id="player-title"></strong><button class="modal-x static" id="player-close" aria-label="প্লেয়ার বন্ধ করুন">✕</button></div>
+  <div class="player-frame" id="player-frame"></div>
+  <p class="player-note" id="player-note"></p>
+</div>
+
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
