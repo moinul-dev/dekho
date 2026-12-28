@@ -70,7 +70,7 @@ function renderHero(){
     <div class="hero-shade"></div>
     <div class="hero-content">
       <span class="hero-kicker">আজকের স্পটলাইট · সম্পূর্ণ ফ্রি</span>
-      <h1>${esc(m.title)}</h1>
+      <h2 class="hero-title">${esc(m.title)}</h2>
       <div class="hero-meta"><span>${bn(m.year)}</span><span>${esc(m.genre)}</span><span class="${tagClass(m)}">${esc(m.source)}</span></div>
       <p>${esc(m.desc)}</p>
       <div class="hero-actions">
