@@ -36,7 +36,7 @@ let activeCat = "all", query = "", currentDetail = null;
 let homeLang = "all", homeGenre = "all";
 
 const byId = id => MOVIES.find(m => m.id === id);
-const badgeClass = m => m.source === "Official YouTube" ? "badge yt" : (m.source.startsWith("CC") ? "badge cc" : "badge");
+const tagClass = m => m.source === "Official YouTube" ? "licence-tag yt" : (m.source.startsWith("CC") ? "licence-tag cc" : "licence-tag");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function toast(msg){
@@ -50,10 +50,10 @@ function cardHTML(m){
  return `<article class="card" data-open="${m.id}" tabindex="0" role="button" aria-label="${esc(m.title)}">
    <div class="card-poster"><img src="${m.poster}" alt="${esc(m.title)} poster" loading="lazy"
      onerror="this.style.display='none'"><div class="play-hover"><span>▶</span></div>
-     <span class="poster-badge lang">${langOf(m)}</span><span class="poster-badge year">${bn(m.year)}</span></div>
+     <span class="poster-tag lang">${langOf(m)}</span><span class="poster-tag year">${bn(m.year)}</span></div>
    <div class="card-body"><h3>${esc(m.title)}</h3>
      <p class="card-meta">${bn(m.year)} · ${esc(m.genre)}</p>
-     <div class="card-foot"><span class="${badgeClass(m)}">${esc(m.source)}</span>
+     <div class="card-foot"><span class="${tagClass(m)}">${esc(m.source)}</span>
      <button class="list-btn ${saved?"saved":""}" data-list="${m.id}">${saved?"✓ লিস্টে আছে":"＋ লিস্টে রাখুন"}</button></div>
    </div></article>`;
 }
@@ -71,7 +71,7 @@ function renderHero(){
     <div class="hero-content">
       <span class="hero-kicker">আজকের স্পটলাইট · সম্পূর্ণ ফ্রি</span>
       <h1>${esc(m.title)}</h1>
-      <div class="hero-meta"><span>${bn(m.year)}</span><span>${esc(m.genre)}</span><span class="${badgeClass(m)}">${esc(m.source)}</span></div>
+      <div class="hero-meta"><span>${bn(m.year)}</span><span>${esc(m.genre)}</span><span class="${tagClass(m)}">${esc(m.source)}</span></div>
       <p>${esc(m.desc)}</p>
       <div class="hero-actions">
         <button class="btn btn-play" data-play="${m.id}">▶ এখনই দেখুন</button>
@@ -145,7 +145,7 @@ function iconHTML(c, cls){
 function chanCardHTML(c){
  return `<button class="live-card" data-live="${c.id}">
     ${iconHTML(c,"big")}
-    <span class="badge yt"><span class="live-dot"></span>অফিসিয়াল লাইভ</span>
+    <span class="licence-tag yt"><span class="live-dot"></span>অফিসিয়াল লাইভ</span>
     <h3>${esc(c.bn)}</h3><p>${esc(c.name)} · ${esc(c.cat)}</p><p>${esc(c.note)}</p>
   </button>`;
 }
@@ -153,7 +153,7 @@ function tsportsCardHTML(){
  if(!TSPORTS) return "";
  return `<article class="live-card tsports-card">
     ${iconHTML(TSPORTS,"big")}
-    <span class="badge cc">অফিসিয়াল link</span>
+    <span class="licence-tag cc">অফিসিয়াল link</span>
     <h3>${esc(TSPORTS.bn)} (T Sports)</h3>
     <p>T Sports paid channel — Dekho-র ভেতরে খেলা চলবে না। চাপ দিলে ওদের অফিসিয়াল জায়গায় যাবেন।</p>
     <p class="tsports-links"><a href="${TSPORTS.youtube}" target="_blank" rel="noopener">অফিসিয়াল YouTube ↗</a>
@@ -221,7 +221,7 @@ function openDetail(id){
  currentDetail = m;
  $("#detail-media").innerHTML = `<img src="${m.poster}" alt="${esc(m.title)} poster" onerror="this.style.display='none'">`;
  $("#detail-title").textContent = m.title;
- $("#detail-meta").innerHTML = `${bn(m.year)} · ${esc(m.genre)} · <span class="${badgeClass(m)}">${esc(m.source)}</span>`;
+ $("#detail-meta").innerHTML = `${bn(m.year)} · ${esc(m.genre)} · <span class="${tagClass(m)}">${esc(m.source)}</span>`;
  $("#detail-desc").textContent = m.desc;
  $("#detail-license").textContent = "License / Source: " + m.license + " — সম্পূর্ণ ফ্রি, বিজ্ঞাপন ছাড়া।";
  syncDetailListBtn();
