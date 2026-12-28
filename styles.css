@@ -213,3 +213,11 @@ footer .fineprint{padding-left:0}
 }
 .card-foot{flex-wrap:wrap}
 .badge{white-space:nowrap}
+
+/* mobile-view fix 2026-12-28: bottom nav fit + hero dots clear of actions */
+@media(max-width:640px){.hero-content{padding-bottom:46px}.hero-dots{bottom:16px}}
+@media(max-width:430px){
+ .mainnav{left:6px;right:6px;padding:5px;gap:0}
+ .mainnav button{padding:9px 4px;font-size:12px;flex:1 1 auto;min-width:0;text-align:center}
+ .mainnav .live-dot{margin-right:3px}
+}
